@@ -115,8 +115,8 @@ export default function DailyClosing() {
     cash -
     (form.float_cash || 0) +
     (form.after_closing || 0) +
-    (form.advance_received || 0) +
-    (form.credit_receipts || 0);
+    (form.credit_receipts || 0) +
+    (form.advance_received || 0);
   const totalOnline =
     (form.jazz_cash || 0) + (form.easy_paisa || 0) + (form.bank || 0) + (form.card_swipe || 0);
   const salaries = row?.salaries || 0;
@@ -124,8 +124,8 @@ export default function DailyClosing() {
   const expectedClosing =
     cashSale +
     totalOnline +
-    (form.credit_to_customer || 0) +
-    (form.sale_return || 0) +
+    (form.credit_to_customer || 0) -
+    (form.credit_receipts || 0) +
     totalExpense +
     (form.after_12 || 0);
   const variance = (form.computer_sale || 0) - expectedClosing;
